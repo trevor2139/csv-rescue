@@ -1,0 +1,21 @@
+<!doctype html><title>Tests</title><output>Running</output><script src=clean.js></script>
+<script>
+let n=0
+function check(ok){
+ document.querySelector('output').textContent=ok? ++n+' passed':'Failed '+(n+1)
+ if(!ok)throw Error()
+}
+const raw=parse('\ufeffA,B\r\n"one,\ntwo","a""b"\r\n')
+check(raw[1][1]==='a"b')
+check(JSON.stringify(parse(serialize(preview(raw,{}))))===JSON.stringify(raw))
+const rows=parse('A,B\n X ,001\nX,001\n,\n')
+const plan=preview(rows,{trim:true,unique:true,blank:true})
+check(plan[2].action==='Drop duplicate' && plan[3].action==='Drop blank')
+check(rows[1][0]===' X ' && parse(serialize(plan))[1][1]==='001')
+check(preview([['e\u0301  x']],{normalize:true})[0].after[0]==='é x')
+for(const s of ['','"bad','a"b','"a"x']){
+ let failed=false
+ try{parse(s)}catch{failed=true}
+ check(failed)
+}
+</script>

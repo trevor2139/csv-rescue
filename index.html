@@ -1,0 +1,29 @@
+<!doctype html><html lang=en><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+<title>CSV Rescue</title>
+<style>
+body{width:min(94%,1100px);margin:6vh auto;background:#f3f6f4;color:#183936;font:16px/1.55 system-ui}
+h1{margin:6px 0;font-size:44px;letter-spacing:-2px}small{letter-spacing:2px;color:#176655}
+section{background:white;border:1px solid #dce6e1;border-radius:18px;padding:22px;margin:20px 0}
+nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:12px 0}
+button,input::file-selector-button{font:bold 14px system-ui;border:0;border-radius:8px;background:#136254;color:white;padding:12px;cursor:pointer}
+button:disabled{opacity:.4}input{accent-color:#136254}
+div{overflow:auto;max-height:48vh}table{width:100%;border-collapse:collapse;text-align:left}
+td,th{border-bottom:1px solid #dde7e3;padding:10px}th{background:#e5f0eb;position:sticky;top:0}
+td{white-space:pre;font:14px monospace}tr.drop{background:#fff0e6}tr.edit{background:#ebf8f4}
+output{font-weight:600}
+</style>
+<small>OFFLINE WORKSPACE</small><h1>CSV Rescue</h1>
+Inspect changes before saving a new copy. Your source stays untouched.
+<section><nav><input type=file id=file accept=".csv,text/csv" aria-label="CSV file"><button id=sample>Try sample</button></nav>
+<nav><label><input type=checkbox checked id=trim> Trim edges</label>
+<label><input type=checkbox checked id=normalize> Normalize spaces &amp; Unicode</label>
+<label><input type=checkbox checked id=blank> Remove empty rows</label>
+<label><input type=checkbox checked id=unique> Deduplicate rows</label></nav></section>
+<output id=summary>Choose a UTF-8 CSV with a header.</output>
+<section><div><table><thead><tr><th>Row<th>Action<th>Original fields<th>Proposed fields</tr></thead><tbody id=body></tbody></table></div>
+<nav><button id=prev disabled>← Back</button><span id=page></span><button id=next disabled>Next →</button>
+<button id=apply disabled>Apply changes</button><button disabled id=save>Download CSV ↓</button></nav></section>
+Formula-like values remain intact. Review untrusted data before opening it in a spreadsheet.
+<script src=clean.js></script><script src=app.js></script></html>
